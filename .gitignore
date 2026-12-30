@@ -166,3 +166,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# HPNY: preserve scene, script, font and data GUIDs across checkouts.
+!/Assets/**/*.meta

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7dccbbf593d7f74bb63886654ff0b7a, type: 3}
+  m_Name: Tournament
+  m_EditorClassIdentifier: Assembly-CSharp::Hpny.TournamentPlan
+  menu: 00_MainMenu
+  selection: 01_HouseSelection
+  board: 02_Tournament
+  contract: 03_MagicContract
+  victory: 20_Victory
+  houses:
+  - {fileID: 11400000, guid: ccac0a9c779f33e45bfd2e42ab639475, type: 2}
+  - {fileID: 11400000, guid: b42c91e150ea1d844abfd9eb66e8beab, type: 2}
+  - {fileID: 11400000, guid: 39783c3e792f06442ba3f55c26ba892d, type: 2}
+  - {fileID: 11400000, guid: 34c4a149a64724240ba6af4727ee13d5, type: 2}
+  challenges:
+  - {fileID: 11400000, guid: d8de9376f41dcb047a6b89fd4476716d, type: 2}
+  - {fileID: 11400000, guid: e20bd13fcc6d6aa4ba1469afaf3495e8, type: 2}
+  - {fileID: 11400000, guid: dbf5cb45f8d001c488c6cac634e8a6b6, type: 2}
+  - {fileID: 11400000, guid: 20750a582904c7242ba9a1f499ea21d0, type: 2}
+  - {fileID: 11400000, guid: 4f8f53777db84764b964af7633141a0e, type: 2}
+  - {fileID: 11400000, guid: 925b1e4bb8b6a5f4186e66d0435ab63f, type: 2}
+  - {fileID: 11400000, guid: 9551637a9777e594681d6fc7ddab945e, type: 2}
+  - {fileID: 11400000, guid: c624a4642c3d3cd47aaa5e9510df1f4a, type: 2}
