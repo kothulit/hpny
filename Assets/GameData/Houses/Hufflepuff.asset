@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Hufflepuff
   title: "\u041F\u0443\u0444\u0444\u0435\u043D\u0434\u0443\u0439"
   color: {r: 0.9607843, g: 0.7411765, b: 0.29411766, a: 1}
-  emblem: {fileID: 0}
+  emblem: {fileID: 222978755, guid: 823081e7a61a6ab48871a90fce604d6b, type: 3}

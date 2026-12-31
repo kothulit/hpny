@@ -28,6 +28,7 @@ namespace Hpny
         string scene;
         bool leaving, confirmNew, retrySave;
         TournamentState saved;
+        HouseSelection selection;
 
         void Awake()
         {
@@ -78,6 +79,14 @@ namespace Hpny
                 return;
             }
 
+            if (scene == plan.selection)
+            {
+                selection = GetComponent<HouseSelection>();
+                secondaryLabel.text = "Назад";
+                selection.Begin(Data, next);
+                return;
+            }
+
             var left = plan.FindHouse(Data.left);
             var right = plan.FindHouse(Data.right);
             footer.text = $"{left.title}   {Data.leftScore}     :     {Data.rightScore}   {right.title}";
@@ -103,6 +112,11 @@ namespace Hpny
             {
                 confirmNew = false;
                 Show();
+                return;
+            }
+            if (selection && !retrySave && selection.Back())
+            {
+                Persist();
                 return;
             }
             // Menu is not a gameplay checkpoint. Leave the last played step intact.
@@ -150,7 +164,16 @@ namespace Hpny
                 return;
             }
 
-            if (scene == plan.selection) Data.Enter(plan.board);
+            if (scene == plan.selection)
+            {
+                if (!next.interactable) return;
+                if (!selection.Confirm())
+                {
+                    Persist();
+                    return;
+                }
+                Data.Enter(plan.board);
+            }
             else if (scene == plan.board)
             {
                 bool offerContract = Data.round > 0 && Data.leftScore != Data.rightScore;

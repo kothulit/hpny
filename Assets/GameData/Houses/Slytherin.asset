@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Slytherin
   title: "\u0421\u043B\u0438\u0437\u0435\u0440\u0438\u043D"
   color: {r: 0.14901961, g: 0.6, b: 0.46666667, a: 1}
-  emblem: {fileID: 0}
+  emblem: {fileID: 970302766, guid: 823081e7a61a6ab48871a90fce604d6b, type: 3}

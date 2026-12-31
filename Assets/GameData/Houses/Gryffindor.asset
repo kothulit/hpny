@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Gryffindor
   title: "\u0413\u0440\u0438\u0444\u0444\u0438\u043D\u0434\u043E\u0440"
   color: {r: 0.7490196, g: 0.21568628, b: 0.27058825, a: 1}
-  emblem: {fileID: 0}
+  emblem: {fileID: 1610993637, guid: 823081e7a61a6ab48871a90fce604d6b, type: 3}

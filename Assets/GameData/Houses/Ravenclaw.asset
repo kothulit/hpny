@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Ravenclaw
   title: "\u041A\u043E\u0433\u0442\u0435\u0432\u0440\u0430\u043D"
   color: {r: 0.26666668, g: 0.48235294, b: 0.7529412, a: 1}
-  emblem: {fileID: 0}
+  emblem: {fileID: 1842018918, guid: 823081e7a61a6ab48871a90fce604d6b, type: 3}

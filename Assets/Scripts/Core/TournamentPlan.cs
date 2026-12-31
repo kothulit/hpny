@@ -36,7 +36,8 @@ namespace Hpny
 
             if (state.scene == victory) return state.round == challenges.Length && state.step == 0;
             if (state.round == challenges.Length) return false;
-            if (state.scene == selection || state.scene == board || state.scene == contract)
+            if (state.scene == selection) return state.round == 0 && state.step <= 1;
+            if (state.scene == board || state.scene == contract)
                 return state.step == 0;
             return challenges[state.round].scene == state.scene;
         }
