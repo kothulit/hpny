@@ -20,6 +20,7 @@ namespace Hpny
         TournamentState data;
         TournamentPlan plan;
         int maximum;
+        TransformationJudge judge;
 
         public void Begin(TournamentPlan settings, TournamentState state, Action save)
         {
@@ -27,6 +28,11 @@ namespace Hpny
             data = state;
             maximum = plan.challenges[data.round].maxPoints;
             scale.text = $"За предмет можно получить от 0 до {maximum} базовых очков";
+            if (TryGetComponent(out judge))
+            {
+                judge.Begin(data, this, maximum, save);
+                return;
+            }
             for (int i = 0; i < sides.Length; i++)
             {
                 bool left = i == 0;
@@ -45,6 +51,7 @@ namespace Hpny
 
         public void Display()
         {
+            if (TryGetComponent<TransformationJudge>(out var judge)) judge.Display();
             var rule = plan.FindContract(data.contract);
             activeContract.text = rule
                 ? $"{plan.FindHouse(data.signer).title}   /   {rule.title}   /   {rule.Condition}   /   {rule.Outcome}"
@@ -59,8 +66,11 @@ namespace Hpny
                 side.emblem.sprite = house.emblem;
                 side.title.text = house.title;
                 side.points.text = points.ToString();
-                side.minus.interactable = points > 0;
-                side.plus.interactable = points < maximum;
+                if (!judge)
+                {
+                    side.minus.interactable = points > 0;
+                    side.plus.interactable = points < maximum;
+                }
                 side.adjustment.text = (rule && data.signer == house.id ? rule.title : "Без контракта") +
                     $"   {delta:+0;-0;0}";
                 side.adjustment.color = delta < 0 ? new Color32(255,145,143,255) :

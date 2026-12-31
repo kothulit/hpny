@@ -33,6 +33,7 @@ namespace Hpny
         public HerbologyProgress herbology;
         public SpellProgress spells;
         public QuidditchProgress quidditch;
+        public TransformationGrades transformation;
         public bool contractsExplained;
         public string signer = "", pendingContract = "";
         public int leftBase, rightBase;
@@ -102,6 +103,7 @@ namespace Hpny
             herbology = null;
             spells = null;
             quidditch = null;
+            transformation = null;
             round++;
             Enter(round == plan.challenges.Length ? plan.victory : plan.board);
             return true;
