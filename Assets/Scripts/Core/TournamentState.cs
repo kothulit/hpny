@@ -31,6 +31,8 @@ namespace Hpny
         public PotionProgress potions;
         public AstronomyProgress astronomy;
         public HerbologyProgress herbology;
+        public SpellProgress spells;
+        public QuidditchProgress quidditch;
         public bool contractsExplained;
         public string signer = "", pendingContract = "";
         public int leftBase, rightBase;
@@ -66,7 +68,7 @@ namespace Hpny
         {
             if (round == 0 || signer != house || string.IsNullOrEmpty(contract)) return 0;
             var rule = plan.FindContract(contract);
-            return rule ? rule.Adjustment(points) : 0;
+            return rule ? rule.Adjustment(plan.challenges[round].ContractPoints(points)) : 0;
         }
 
         public void Enter(string destination)
@@ -98,6 +100,8 @@ namespace Hpny
             potions = null;
             astronomy = null;
             herbology = null;
+            spells = null;
+            quidditch = null;
             round++;
             Enter(round == plan.challenges.Length ? plan.victory : plan.board);
             return true;

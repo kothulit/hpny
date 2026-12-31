@@ -35,6 +35,8 @@ namespace Hpny
         SubjectResults subject;
         AstronomyLesson astronomy;
         HerbologyQuiz herbology;
+        SpellLesson spells;
+        QuidditchJudge quidditch;
 
         void Awake()
         {
@@ -51,6 +53,8 @@ namespace Hpny
             if (TryGetComponent(out subject)) subject.Begin(plan, Data, () => Persist());
             if (TryGetComponent(out astronomy)) astronomy.Begin(plan, Data, Advance, () => Persist());
             if (TryGetComponent(out herbology)) herbology.Begin(plan, Data, Advance, () => Persist());
+            if (TryGetComponent(out spells)) spells.Begin(plan, Data, Advance, () => Persist());
+            if (TryGetComponent(out quidditch)) quidditch.Begin(plan, Data, subject, next, () => Persist());
             Show();
         }
 
@@ -107,6 +111,12 @@ namespace Hpny
                 subject.Display();
             }
             if (herbology) herbology.Display();
+            if (spells) spells.Display();
+            if (quidditch)
+            {
+                footer.gameObject.SetActive(step == 0);
+                quidditch.Display();
+            }
             if (astronomy)
             {
                 if (step == 0 && Data.TrailingHouse == "") nextLabel.text = "К тренировке";
@@ -144,7 +154,7 @@ namespace Hpny
                 Persist();
                 return;
             }
-            if ((lesson || astronomy) && !Persist()) return;
+            if ((lesson || astronomy || spells) && !Persist()) return;
             // Menu is not a gameplay checkpoint. Leave the last played step intact.
             Load(plan.menu);
         }
@@ -183,6 +193,8 @@ namespace Hpny
             }
 
             if (lesson && !lesson.Ready()) return;
+            if (quidditch && Data.step == 1 && !quidditch.Finished) return;
+            if (spells && Data.step == 1 && spells.ContinueLesson()) return;
             if (herbology && Data.step == 1 && herbology.AdvanceQuestion()) return;
             if (astronomy && Data.step == 1 && !astronomy.ReadyForResults)
             {
