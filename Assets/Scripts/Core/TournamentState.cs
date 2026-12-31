@@ -29,6 +29,7 @@ namespace Hpny
         public List<RoundResult> results = new List<RoundResult>();
 
         public PotionProgress potions;
+        public AstronomyProgress astronomy;
         public bool contractsExplained;
         public string signer = "", pendingContract = "";
         public int leftBase, rightBase;
@@ -94,6 +95,7 @@ namespace Hpny
             contract = "";
             recipeOrder = Array.Empty<int>();
             potions = null;
+            astronomy = null;
             round++;
             Enter(round == plan.challenges.Length ? plan.victory : plan.board);
             return true;

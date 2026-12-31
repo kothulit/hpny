@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef1ce0ed0ebf28b49952341eb7adf930, type: 3}
+  m_Name: KalimbaSequence
+  m_EditorClassIdentifier: Assembly-CSharp::Hpny.KalimbaSequence
+  secondsPerStep: 1.5
+  countIn: 3
+  repeatGap: 2
+  steps:
+  - first: 3
+    second: 
+    seconds: 0.694
+  - first: 6
+    second: 1
+    seconds: 0.986
+  - first: 1'
+    second: 
+    seconds: 0.288
+  - first: 7
+    second: 
+    seconds: 0.582
+  - first: 6
+    second: 1
+    seconds: 1.134
+  - first: 3'
+    second: 
+    seconds: 0.688
+  - first: 4
+    second: 2'
+    seconds: 1.832
+  - first: 5
+    second: 7
+    seconds: 1.79
+  - first: 6
+    second: 1
+    seconds: 0.986
+  - first: 1'
+    second: 
+    seconds: 0.254
+  - first: 7
+    second: 
+    seconds: 0.624
+  - first: 2
+    second: 5
+    seconds: 1.18
+  - first: 6
+    second: 1
+    seconds: 0.698
+  - first: 1
+    second: 3
+    seconds: 0.772

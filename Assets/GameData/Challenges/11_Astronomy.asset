@@ -15,4 +15,4 @@ MonoBehaviour:
   scene: 11_Astronomy
   title: "\u0410\u0441\u0442\u0440\u043E\u043D\u043E\u043C\u0438\u044F"
   maxPoints: 10
-  timerSeconds: 0
+  timerSeconds: 300

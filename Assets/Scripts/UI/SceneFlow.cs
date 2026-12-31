@@ -33,6 +33,7 @@ namespace Hpny
         ScoreBoard board;
         ContractView contracts;
         SubjectResults subject;
+        AstronomyLesson astronomy;
 
         void Awake()
         {
@@ -47,6 +48,7 @@ namespace Hpny
             if (TryGetComponent(out lesson)) lesson.Begin(plan, Data, () => Persist(), nextLabel);
             if (TryGetComponent(out contracts)) contracts.Begin(plan, Data, next, () => Persist());
             if (TryGetComponent(out subject)) subject.Begin(plan, Data, () => Persist());
+            if (TryGetComponent(out astronomy)) astronomy.Begin(plan, Data, Advance, () => Persist());
             Show();
         }
 
@@ -102,6 +104,11 @@ namespace Hpny
                 if (step == 0 && Data.TrailingHouse != "") nextLabel.text = "К контрактам";
                 subject.Display();
             }
+            if (astronomy)
+            {
+                if (step == 0 && Data.TrailingHouse == "") nextLabel.text = "К тренировке";
+                astronomy.Display();
+            }
             var left = plan.FindHouse(Data.left);
             var right = plan.FindHouse(Data.right);
             footer.text = $"{left.title}   {Data.leftScore}     :     {Data.rightScore}   {right.title}";
@@ -134,7 +141,7 @@ namespace Hpny
                 Persist();
                 return;
             }
-            if (lesson && !Persist()) return;
+            if ((lesson || astronomy) && !Persist()) return;
             // Menu is not a gameplay checkpoint. Leave the last played step intact.
             Load(plan.menu);
         }
@@ -173,6 +180,11 @@ namespace Hpny
             }
 
             if (lesson && !lesson.Ready()) return;
+            if (astronomy && Data.step == 1 && !astronomy.ReadyForResults)
+            {
+                astronomy.Continue();
+                return;
+            }
             if (contracts)
             {
                 if (Data.step == 0 || Data.TrailingHouse == "")
