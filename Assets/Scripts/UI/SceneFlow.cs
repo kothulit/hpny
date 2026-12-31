@@ -62,6 +62,8 @@ namespace Hpny
             status.text = "";
             if (menu)
             {
+                if (TryGetComponent<MenuBookmark>(out var bookmark))
+                    bookmark.Display(plan, saved, confirmNew);
                 if (saved != null) nextLabel.text = saved.scene == plan.victory ? "Итоги турнира" : "Продолжить";
                 if (confirmNew)
                 {
