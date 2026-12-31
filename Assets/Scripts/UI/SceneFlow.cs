@@ -29,6 +29,8 @@ namespace Hpny
         bool leaving, confirmNew, retrySave;
         TournamentState saved;
         HouseSelection selection;
+        PotionLesson lesson;
+        ScoreBoard board;
 
         void Awake()
         {
@@ -39,6 +41,8 @@ namespace Hpny
             practiceBadge.SetActive(TournamentSession.Practice);
             next.onClick.AddListener(Advance);
             secondary.onClick.AddListener(Secondary);
+            if (TryGetComponent(out board)) board.Begin(plan, Data, () => Persist());
+            if (TryGetComponent(out lesson)) lesson.Begin(plan, Data, () => Persist(), nextLabel);
             Show();
         }
 
@@ -87,6 +91,7 @@ namespace Hpny
                 return;
             }
 
+            if (lesson) lesson.Display();
             var left = plan.FindHouse(Data.left);
             var right = plan.FindHouse(Data.right);
             footer.text = $"{left.title}   {Data.leftScore}     :     {Data.rightScore}   {right.title}";
@@ -119,6 +124,7 @@ namespace Hpny
                 Persist();
                 return;
             }
+            if (lesson && !Persist()) return;
             // Menu is not a gameplay checkpoint. Leave the last played step intact.
             Load(plan.menu);
         }
@@ -156,6 +162,7 @@ namespace Hpny
                 return;
             }
 
+            if (lesson && !lesson.Ready()) return;
             if (Data.step + 1 < screens.Length)
             {
                 Data.step++;
@@ -182,8 +189,7 @@ namespace Hpny
             else if (scene == plan.contract) Data.Enter(plan.challenges[Data.round].scene);
             else
             {
-                // Stage 1 has no judging UI. Walking the route awards no points.
-                FinishChallenge(0, 0);
+                FinishChallenge(lesson ? lesson.Total(0) : 0, lesson ? lesson.Total(1) : 0);
                 return;
             }
             SaveAndLoad();

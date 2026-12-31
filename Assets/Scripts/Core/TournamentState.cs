@@ -26,6 +26,8 @@ namespace Hpny
         public int[] recipeOrder = Array.Empty<int>();
         public List<RoundResult> results = new List<RoundResult>();
 
+        public PotionProgress potions;
+
         public void Enter(string destination)
         {
             scene = destination;
@@ -47,6 +49,7 @@ namespace Hpny
             rightScore += rightPoints;
             contract = "";
             recipeOrder = Array.Empty<int>();
+            potions = null;
             round++;
             Enter(round == plan.challenges.Length ? plan.victory : plan.board);
             return true;
