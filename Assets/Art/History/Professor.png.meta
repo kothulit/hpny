@@ -1,0 +1,383 @@
+fileFormatVersion: 2
+guid: 911b629ce0b9db744b1d13b1fadb30f3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4572996325105955597
+    second: Professor_0
+  - first:
+      213: 8964032389000990355
+    second: Professor_1
+  - first:
+      213: -6415137521853659250
+    second: Professor_2
+  - first:
+      213: -4732942337324749324
+    second: Professor_3
+  - first:
+      213: 8786547625156814964
+    second: Professor_4
+  - first:
+      213: -4635324774297565508
+    second: Professor_5
+  - first:
+      213: -4552530523356415203
+    second: Professor_6
+  - first:
+      213: 1867732869148943778
+    second: Professor_7
+  - first:
+      213: -1063552581100377272
+    second: Professor_8
+  - first:
+      213: -3990455130589395880
+    second: Professor_9
+  - first:
+      213: -6488376824781723807
+    second: Professor_10
+  - first:
+      213: -9187088504527885745
+    second: Professor_11
+  - first:
+      213: 6579064870583962648
+    second: Professor_12
+  - first:
+      213: -2013855244129036764
+    second: Professor_13
+  - first:
+      213: -1491912546306873270
+    second: Professor_14
+  - first:
+      213: 6402182379853810731
+    second: Professor_15
+  - first:
+      213: -386112126242906549
+    second: Professor_16
+  - first:
+      213: -7700880519343777335
+    second: Professor_17
+  - first:
+      213: 3990549950143770459
+    second: Professor_18
+  - first:
+      213: -333079528573595727
+    second: Professor_19
+  - first:
+      213: 2293348360998883830
+    second: Professor_20
+  - first:
+      213: 5745429635577608125
+    second: Professor_21
+  - first:
+      213: -6761282475474383999
+    second: Professor_22
+  - first:
+      213: -6205166866182258671
+    second: Professor_23
+  - first:
+      213: -2990993047167168162
+    second: Professor_24
+  - first:
+      213: -8841167788447242392
+    second: Professor_25
+  - first:
+      213: 5136164415709909189
+    second: Professor_26
+  - first:
+      213: 9205379006410615368
+    second: Professor_27
+  - first:
+      213: 9038853323886006379
+    second: Professor_28
+  - first:
+      213: -5578147536925487418
+    second: Professor_29
+  - first:
+      213: 1853005910723512291
+    second: Professor_30
+  - first:
+      213: 1517344981694920709
+    second: Professor_31
+  - first:
+      213: 6546061201977897824
+    second: Professor_32
+  - first:
+      213: 1444785648494787845
+    second: Professor_33
+  - first:
+      213: -2126603965932738747
+    second: Professor_34
+  - first:
+      213: 7591003842557395355
+    second: Professor_35
+  - first:
+      213: -7896655949467546829
+    second: Professor_36
+  - first:
+      213: 7333232676348014751
+    second: Professor_37
+  - first:
+      213: 3128524076351783921
+    second: Professor_38
+  - first:
+      213: -2037119004174893921
+    second: Professor_39
+  - first:
+      213: -4738828941055162718
+    second: Professor_40
+  - first:
+      213: -6276181412954744674
+    second: Professor_41
+  - first:
+      213: 7657800087411291464
+    second: Professor_42
+  - first:
+      213: -6496611304187480710
+    second: Professor_43
+  - first:
+      213: -5501106101464974620
+    second: Professor_44
+  - first:
+      213: 3772889364631182866
+    second: Professor_45
+  - first:
+      213: -6124205932496064142
+    second: Professor_46
+  - first:
+      213: 7998335066887350467
+    second: Professor_47
+  - first:
+      213: 4489243293779534487
+    second: Professor_48
+  - first:
+      213: -4455336127271448490
+    second: Professor_49
+  - first:
+      213: 616361542587909010
+    second: Professor_50
+  - first:
+      213: 4559792723833830037
+    second: Professor_51
+  - first:
+      213: 9187752384958153503
+    second: Professor_52
+  - first:
+      213: 2569287497825810851
+    second: Professor_53
+  - first:
+      213: -1058059080733524332
+    second: Professor_54
+  - first:
+      213: 1984685049804328029
+    second: Professor_55
+  - first:
+      213: 2106428616956588426
+    second: Professor_56
+  - first:
+      213: 370929284835074972
+    second: Professor_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reader
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 640
+        width: 472
+        height: 604
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 316a418f202b8b6468b6558bb02f7ab3
+      internalID: -276017664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Teacher
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 640
+        width: 472
+        height: 604
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcdc2a9ae0a12f548b11e50ad0b9ab5b
+      internalID: -1346563076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ringing
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 19
+        width: 540
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3506d545b701f24c82fe2bcbb7137fa
+      internalID: -1015597363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamPaper
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 184
+        width: 320
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 446a95a233d5c1747970abc6d328fcb7
+      internalID: -437459423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 211e35a6fff11fa4aadb64fe79186dd0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ExamPaper: -437459423
+      Reader: -276017664
+      Ringing: -1015597363
+      Teacher: -1346563076
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

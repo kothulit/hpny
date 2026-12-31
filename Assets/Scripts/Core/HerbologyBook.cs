@@ -7,7 +7,7 @@ namespace Hpny
     public sealed class HerbologyProgress
     {
         public int question;
-        public bool revealed;
+        public bool revealed, bonusIntro;
         public bool leftAwarded, rightAwarded;
 
         public void Next()

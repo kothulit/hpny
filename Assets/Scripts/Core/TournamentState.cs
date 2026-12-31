@@ -30,10 +30,11 @@ namespace Hpny
 
         public PotionProgress potions;
         public AstronomyProgress astronomy;
-        public HerbologyProgress herbology;
+        public HerbologyProgress herbology, history;
         public SpellProgress spells;
         public QuidditchProgress quidditch;
         public TransformationGrades transformation;
+        public DarkArtsProgress darkArts;
         public bool contractsExplained;
         public string signer = "", pendingContract = "";
         public int leftBase, rightBase;
@@ -100,10 +101,11 @@ namespace Hpny
             recipeOrder = Array.Empty<int>();
             potions = null;
             astronomy = null;
-            herbology = null;
+            herbology = history = null;
             spells = null;
             quidditch = null;
             transformation = null;
+            darkArts = null;
             round++;
             Enter(round == plan.challenges.Length ? plan.victory : plan.board);
             return true;

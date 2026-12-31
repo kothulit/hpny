@@ -26,6 +26,8 @@ namespace Hpny
         }
 
         public HerbologyBook book;
+        public HistoryBonus history;
+        public GameObject questionPage;
         public GameObject navigation, instruction, explanation, thinking;
         public RectTransform cheering;
         public TMP_Text number, prompt, fact, detail, nextLabel;
@@ -42,7 +44,9 @@ namespace Hpny
         [Min(0)] public float jumpHeight = 48;
 
         TournamentState data;
-        HerbologyProgress Quiz => data.herbology;
+        HerbologyProgress Quiz => history ? data.history : data.herbology;
+        bool Bonus => history && Quiz.question >= history.firstBonus;
+        int Value => Bonus ? 2 : 1;
         Action save;
         Vector2 origin;
         float bounce;
@@ -52,7 +56,12 @@ namespace Hpny
         {
             data = state;
             save = checkpoint;
-            data.herbology ??= new HerbologyProgress();
+            if (history)
+            {
+                data.history ??= new HerbologyProgress();
+                history.start.onClick.AddListener(advance.Invoke);
+            }
+            else data.herbology ??= new HerbologyProgress();
             Quiz.question = Mathf.Clamp(Quiz.question, 0, book.questions.Length - 1);
             origin = cheering.anchoredPosition;
             next.onClick.AddListener(advance.Invoke);
@@ -70,7 +79,12 @@ namespace Hpny
         public bool AdvanceQuestion()
         {
             if (Quiz.revealed && Last) return false;
-            if (Quiz.revealed) Quiz.Next();
+            if (Quiz.bonusIntro) Quiz.bonusIntro = false;
+            else if (Quiz.revealed)
+            {
+                Quiz.Next();
+                Quiz.bonusIntro = history && Quiz.question == history.firstBonus;
+            }
             else
             {
                 Quiz.revealed = true;
@@ -84,16 +98,16 @@ namespace Hpny
 
         void Toggle(bool left)
         {
-            if (data.step != 1 || !Quiz.revealed) return;
+            if (data.step != 1 || Quiz.bonusIntro || !Quiz.revealed) return;
             if (left)
             {
                 Quiz.leftAwarded = !Quiz.leftAwarded;
-                data.leftBase += Quiz.leftAwarded ? 1 : -1;
+                data.leftBase += Quiz.leftAwarded ? Value : -Value;
             }
             else
             {
                 Quiz.rightAwarded = !Quiz.rightAwarded;
-                data.rightBase += Quiz.rightAwarded ? 1 : -1;
+                data.rightBase += Quiz.rightAwarded ? Value : -Value;
             }
             Scores();
             pop.Play();
@@ -108,6 +122,7 @@ namespace Hpny
                 bool awarded = i == 0 ? Quiz.leftAwarded : Quiz.rightAwarded;
                 team.score.text = (i == 0 ? data.leftBase : data.rightBase).ToString();
                 team.award.gameObject.SetActive(Quiz.revealed);
+                if (history) history.awards[i].text = "+" + Value;
                 team.plus.SetActive(!awarded);
                 team.check.SetActive(awarded);
             }
@@ -119,9 +134,18 @@ namespace Hpny
             if (data.step == 0)
                 GetComponent<SubjectResults>().activeContract.text = "Каждый верный ответ приносит одно очко";
             if (data.step != 1) return;
+            if (history)
+            {
+                questionPage.SetActive(!Quiz.bonusIntro);
+                history.gameObject.SetActive(Quiz.bonusIntro);
+                if (Quiz.bonusIntro) return;
+            }
             var q = book.questions[Quiz.question];
             bool shown = Quiz.revealed;
-            number.text = $"Вопрос {Quiz.question + 1} из {book.questions.Length}";
+            int index = Bonus ? Quiz.question - history.firstBonus : Quiz.question;
+            int count = !history ? book.questions.Length :
+                Bonus ? book.questions.Length - history.firstBonus : history.firstBonus;
+            number.text = (Bonus ? "Бонусный вопрос" : "Вопрос") + $" {index + 1} из {count}";
             prompt.text = q.prompt;
             fact.text = q.fact;
             detail.text = q.detail;
@@ -129,11 +153,18 @@ namespace Hpny
             explanation.SetActive(shown);
             thinking.SetActive(!shown);
             cheering.gameObject.SetActive(shown);
-            nextLabel.text = !shown ? "Показать ответ" : Last ? "К итогам" : "Следующий вопрос";
-            for (int i = 0; i < markers.Length; i++)
+            nextLabel.text = !shown ? "Показать ответ" : Last ? "К итогам" :
+                history && Quiz.question + 1 == history.firstBonus ? "Далее" : "Следующий вопрос";
+            if (history)
             {
-                markers[i].gameObject.SetActive(i < book.questions.Length);
-                markers[i].color = i <= Quiz.question ? new Color32(255,218,52,255) : new Color32(116,99,173,255);
+                markers[0].transform.parent.gameObject.SetActive(!Bonus);
+                history.bonusMarkers[0].transform.parent.gameObject.SetActive(Bonus);
+            }
+            var dots = Bonus ? history.bonusMarkers : markers;
+            for (int i = 0; i < dots.Length; i++)
+            {
+                dots[i].gameObject.SetActive(i < count);
+                dots[i].color = i <= index ? new Color32(255,218,52,255) : new Color32(116,99,173,255);
             }
             for (int i = 0; i < options.Length; i++)
             {

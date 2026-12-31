@@ -37,6 +37,7 @@ namespace Hpny
         HerbologyQuiz herbology;
         SpellLesson spells;
         QuidditchJudge quidditch;
+        DarkArtsLesson darkArts;
 
         void Awake()
         {
@@ -55,6 +56,7 @@ namespace Hpny
             if (TryGetComponent(out herbology)) herbology.Begin(plan, Data, Advance, () => Persist());
             if (TryGetComponent(out spells)) spells.Begin(plan, Data, Advance, () => Persist());
             if (TryGetComponent(out quidditch)) quidditch.Begin(plan, Data, subject, next, () => Persist());
+            if (TryGetComponent(out darkArts)) darkArts.Begin(plan, Data, Advance, () => Persist());
             Show();
         }
 
@@ -110,6 +112,7 @@ namespace Hpny
                 if (step == 0 && Data.TrailingHouse != "") nextLabel.text = "К контрактам";
                 subject.Display();
             }
+            if (darkArts) darkArts.Display();
             if (herbology) herbology.Display();
             if (spells) spells.Display();
             if (quidditch)
@@ -154,7 +157,8 @@ namespace Hpny
                 Persist();
                 return;
             }
-            if ((lesson || astronomy || spells) && !Persist()) return;
+            if (darkArts) darkArts.Checkpoint();
+            if ((lesson || astronomy || spells || darkArts) && !Persist()) return;
             // Menu is not a gameplay checkpoint. Leave the last played step intact.
             Load(plan.menu);
         }
@@ -192,6 +196,7 @@ namespace Hpny
                 return;
             }
 
+            if (darkArts && Data.step == 1 && darkArts.Continue()) return;
             if (lesson && !lesson.Ready()) return;
             if (quidditch && Data.step == 1 && !quidditch.Finished) return;
             if (spells && Data.step == 1 && spells.ContinueLesson()) return;
