@@ -27,7 +27,7 @@ namespace Hpny
         public PotionBook book;
         public TMP_Text[] names, answers;
         public TMP_Text timer, pauseLabel;
-        public Button pause;
+        public Button pause, finish;
         public Team[] teams;
         public Card[] cards;
         public AudioSource sound;
@@ -50,6 +50,10 @@ namespace Hpny
             if (data.potions == null || !data.potions.started)
                 data.potions = new PotionProgress { started = true, remaining = plan.challenges[0].timerSeconds };
             pause.onClick.AddListener(Pause);
+            finish.onClick.AddListener(() =>
+            {
+                if (!Ready()) EndCountdown();
+            });
             for (int i = 0; i < 2; i++)
             {
                 int team = i;
@@ -153,12 +157,23 @@ namespace Hpny
             save();
         }
 
+        void EndCountdown()
+        {
+            Progress.remaining = 0;
+            Progress.paused = false;
+            timer.transform.localScale = Vector3.one;
+            Clock();
+            sound.PlayOneShot(alarm);
+            save();
+        }
+
         void Clock()
         {
             int s = Mathf.CeilToInt(Progress.remaining);
             timer.text = $"{s / 60:00}:{s % 60:00}";
             timer.color = s <= 10 ? new Color32(255,127,116,255) : Color.white;
             pause.gameObject.SetActive(s > 0);
+            finish.gameObject.SetActive(s > 0);
             pauseLabel.text = Progress.paused ? "Продолжить" : "Пауза";
             advance.transform.parent.gameObject.SetActive(s == 0);
         }
@@ -174,8 +189,12 @@ namespace Hpny
             Progress.remaining = Mathf.Max(0, Progress.remaining - Time.unscaledDeltaTime);
             if (before <= 10) timer.transform.localScale = Vector3.one * (1 + .08f * Mathf.Repeat(Progress.remaining, 1));
             if (before == Mathf.CeilToInt(Progress.remaining)) return;
+            if (Ready())
+            {
+                EndCountdown();
+                return;
+            }
             Clock();
-            if (Ready()) sound.PlayOneShot(alarm);
             if (before % 5 == 1) save();
         }
 
