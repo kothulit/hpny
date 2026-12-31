@@ -25,6 +25,8 @@ namespace Hpny
         [SerializeField] GameObject practiceBadge;
 
         TournamentState Data => TournamentSession.State;
+        internal Button TestNext => next;
+        internal TournamentPlan TestPlan => plan;
         string scene;
         bool leaving, confirmNew, retrySave;
         TournamentState saved;
@@ -38,6 +40,7 @@ namespace Hpny
         SpellLesson spells;
         QuidditchJudge quidditch;
         DarkArtsLesson darkArts;
+        VictoryCeremony ceremony;
 
         void Awake()
         {
@@ -58,6 +61,7 @@ namespace Hpny
             if (TryGetComponent(out quidditch)) quidditch.Begin(plan, Data, subject, next, () => Persist());
             if (TryGetComponent(out darkArts)) darkArts.Begin(plan, Data, Advance, () => Persist());
             Show();
+            if (TryGetComponent(out ceremony)) ceremony.Begin(Data);
         }
 
         void Update()
@@ -192,7 +196,8 @@ namespace Hpny
 
             if (scene == plan.victory)
             {
-                BackToMenu();
+                if (ceremony) ceremony.Advance();
+                else BackToMenu();
                 return;
             }
 

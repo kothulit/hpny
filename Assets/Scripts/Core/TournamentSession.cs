@@ -11,7 +11,7 @@ namespace Hpny
         public static bool Practice { get; private set; }
         public static bool HasSave => File.Exists(Storage.Path);
         static TournamentSave Storage => new TournamentSave(
-            Path.Combine(Application.persistentDataPath, "hpny-tournament-v1.json"));
+            Path.Combine(TournamentSmokeTest.Enabled ? TournamentSmokeTest.Folder : Application.persistentDataPath, "hpny-tournament-v1.json"));
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()

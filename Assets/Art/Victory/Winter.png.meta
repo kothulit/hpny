@@ -1,0 +1,326 @@
+fileFormatVersion: 2
+guid: e4b725e68ae184743be668ad6c1a63a5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4427026210493128679
+    second: Winter_0
+  - first:
+      213: 1660088082839697454
+    second: Winter_1
+  - first:
+      213: 7803194809649608137
+    second: Winter_2
+  - first:
+      213: 979107409761182458
+    second: Winter_3
+  - first:
+      213: -7338786524415132262
+    second: Winter_4
+  - first:
+      213: -1862845412842077008
+    second: Winter_5
+  - first:
+      213: -8749827203818156385
+    second: Winter_6
+  - first:
+      213: 508205178135473355
+    second: Winter_7
+  - first:
+      213: -7530194928783363474
+    second: Winter_8
+  - first:
+      213: 6742975592329056726
+    second: Winter_9
+  - first:
+      213: 1756103823564590261
+    second: Winter_10
+  - first:
+      213: 6592886895652153310
+    second: Winter_11
+  - first:
+      213: -2148085836012587519
+    second: Winter_12
+  - first:
+      213: 2756914108721751315
+    second: Winter_13
+  - first:
+      213: 879303966425089262
+    second: Winter_14
+  - first:
+      213: -2376741450286691814
+    second: Winter_15
+  - first:
+      213: -4241477092881840451
+    second: Winter_16
+  - first:
+      213: -3768165033676340154
+    second: Winter_17
+  - first:
+      213: -6597183047978521820
+    second: Winter_18
+  - first:
+      213: -6250099666100556636
+    second: Winter_19
+  - first:
+      213: 4142636611519755758
+    second: Winter_20
+  - first:
+      213: 7449544918817124865
+    second: Winter_21
+  - first:
+      213: -7469525994805947175
+    second: Winter_22
+  - first:
+      213: 2793422359393551754
+    second: Winter_23
+  - first:
+      213: -6132783917084088312
+    second: Winter_24
+  - first:
+      213: -997787659852386825
+    second: Winter_25
+  - first:
+      213: -815110553776438914
+    second: Winter_26
+  - first:
+      213: -2242189259012067636
+    second: Winter_27
+  - first:
+      213: 3306988782465599486
+    second: Winter_28
+  - first:
+      213: -794302239129615194
+    second: Winter_29
+  - first:
+      213: -2108553923890714926
+    second: Winter_30
+  - first:
+      213: -8926795290589429042
+    second: Winter_31
+  - first:
+      213: 3123452862006903796
+    second: Winter_32
+  - first:
+      213: 5224567012726515497
+    second: Winter_33
+  - first:
+      213: -1606439759305460665
+    second: Winter_34
+  - first:
+      213: -5182792542793670341
+    second: Winter_35
+  - first:
+      213: -7179452496349020223
+    second: Winter_36
+  - first:
+      213: 16967311558477411
+    second: Winter_37
+  - first:
+      213: -8711637611722880412
+    second: Winter_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: School
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 633
+        width: 570
+        height: 621
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0753ff99322a2af419263a06093b392e
+      internalID: -203901762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XmasTree
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 631
+        width: 515
+        height: 623
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 462635224c41c594c9ae1f25775ffe37
+      internalID: -158136597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 98
+        width: 610
+        height: 506
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b73d99074cf83394cba671d3e63ece55
+      internalID: 1757754825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bank
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 163
+        width: 562
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e234ad05d01854cab296fece80afe9
+      internalID: 109034434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fab0bf3d4a7c3da4cb96bdb0568a54e8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bank: 109034434
+      Pine: 1757754825
+      School: -203901762
+      XmasTree: -158136597
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
