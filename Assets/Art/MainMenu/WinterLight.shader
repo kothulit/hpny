@@ -2,6 +2,7 @@ Shader "HPNY/Winter light"
 {
     Properties
     {
+        [PerRendererData] _MainTex ("UI Texture", 2D) = "white" {}
         _Tint ("Light", Color) = (1,0.6,0.18,0.6)
         _Snow ("Snow instead of glow", Range(0,1)) = 0
         _Speed ("Speed", Range(0,10)) = 1

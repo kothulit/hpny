@@ -2,6 +2,7 @@ Shader "HPNY/Contract mist"
 {
     Properties
     {
+        [PerRendererData] _MainTex ("UI Texture", 2D) = "white" {}
         _Tint ("Mist", Color) = (0.02,0.86,0.53,0.72)
         _Speed ("Speed", Range(0,2)) = 0.55
     }
