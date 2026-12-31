@@ -30,6 +30,7 @@ namespace Hpny
 
         public PotionProgress potions;
         public AstronomyProgress astronomy;
+        public HerbologyProgress herbology;
         public bool contractsExplained;
         public string signer = "", pendingContract = "";
         public int leftBase, rightBase;
@@ -96,6 +97,7 @@ namespace Hpny
             recipeOrder = Array.Empty<int>();
             potions = null;
             astronomy = null;
+            herbology = null;
             round++;
             Enter(round == plan.challenges.Length ? plan.victory : plan.board);
             return true;

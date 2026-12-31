@@ -34,6 +34,7 @@ namespace Hpny
         ContractView contracts;
         SubjectResults subject;
         AstronomyLesson astronomy;
+        HerbologyQuiz herbology;
 
         void Awake()
         {
@@ -49,6 +50,7 @@ namespace Hpny
             if (TryGetComponent(out contracts)) contracts.Begin(plan, Data, next, () => Persist());
             if (TryGetComponent(out subject)) subject.Begin(plan, Data, () => Persist());
             if (TryGetComponent(out astronomy)) astronomy.Begin(plan, Data, Advance, () => Persist());
+            if (TryGetComponent(out herbology)) herbology.Begin(plan, Data, Advance, () => Persist());
             Show();
         }
 
@@ -104,6 +106,7 @@ namespace Hpny
                 if (step == 0 && Data.TrailingHouse != "") nextLabel.text = "К контрактам";
                 subject.Display();
             }
+            if (herbology) herbology.Display();
             if (astronomy)
             {
                 if (step == 0 && Data.TrailingHouse == "") nextLabel.text = "К тренировке";
@@ -180,6 +183,7 @@ namespace Hpny
             }
 
             if (lesson && !lesson.Ready()) return;
+            if (herbology && Data.step == 1 && herbology.AdvanceQuestion()) return;
             if (astronomy && Data.step == 1 && !astronomy.ReadyForResults)
             {
                 astronomy.Continue();
