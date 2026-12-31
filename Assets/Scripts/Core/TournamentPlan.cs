@@ -9,6 +9,10 @@ namespace Hpny
         public string menu, selection, board, contract, victory;
         public House[] houses;
         public Challenge[] challenges;
+        public MagicContract[] contracts = Array.Empty<MagicContract>();
+
+        public MagicContract FindContract(string id) =>
+            Array.Find(contracts, rule => rule && rule.id == id);
 
         public int IndexOf(string scene) =>
             Array.FindIndex(challenges, item => item.scene == scene);
@@ -23,6 +27,13 @@ namespace Hpny
                 scene = scene,
                 round = scene == victory ? challenges.Length : Math.Max(0, index)
             };
+            // Direct Play Mode preview of the contract tutorial.
+            if (scene == contract)
+            {
+                state.round = 1;
+                state.leftScore = 12;
+                state.rightScore = 8;
+            }
             return state;
         }
 
@@ -37,7 +48,8 @@ namespace Hpny
             if (state.scene == victory) return state.round == challenges.Length && state.step == 0;
             if (state.round == challenges.Length) return false;
             if (state.scene == selection) return state.round == 0 && state.step <= 1;
-            if (state.scene == board || state.scene == contract)
+            if (state.scene == contract) return state.step <= 1;
+            if (state.scene == board)
                 return state.step == 0;
             return challenges[state.round].scene == state.scene;
         }

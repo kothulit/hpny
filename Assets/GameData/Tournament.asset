@@ -31,3 +31,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 925b1e4bb8b6a5f4186e66d0435ab63f, type: 2}
   - {fileID: 11400000, guid: 9551637a9777e594681d6fc7ddab945e, type: 2}
   - {fileID: 11400000, guid: c624a4642c3d3cd47aaa5e9510df1f4a, type: 2}
+  contracts:
+  - {fileID: 11400000, guid: a79bda494e72cfd4ba48fc327d9a7a5d, type: 2}
+  - {fileID: 11400000, guid: e7548d0751a30f74abc195dec82447c8, type: 2}
+  - {fileID: 11400000, guid: c45bbfbcdd103114495fd3433787391c, type: 2}

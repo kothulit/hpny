@@ -31,6 +31,8 @@ namespace Hpny
         HouseSelection selection;
         PotionLesson lesson;
         ScoreBoard board;
+        ContractView contracts;
+        SubjectResults subject;
 
         void Awake()
         {
@@ -43,6 +45,8 @@ namespace Hpny
             secondary.onClick.AddListener(Secondary);
             if (TryGetComponent(out board)) board.Begin(plan, Data, () => Persist());
             if (TryGetComponent(out lesson)) lesson.Begin(plan, Data, () => Persist(), nextLabel);
+            if (TryGetComponent(out contracts)) contracts.Begin(plan, Data, next, () => Persist());
+            if (TryGetComponent(out subject)) subject.Begin(plan, Data, () => Persist());
             Show();
         }
 
@@ -92,6 +96,12 @@ namespace Hpny
             }
 
             if (lesson) lesson.Display();
+            if (contracts) contracts.Display();
+            if (subject)
+            {
+                if (step == 0 && Data.TrailingHouse != "") nextLabel.text = "К контрактам";
+                subject.Display();
+            }
             var left = plan.FindHouse(Data.left);
             var right = plan.FindHouse(Data.right);
             footer.text = $"{left.title}   {Data.leftScore}     :     {Data.rightScore}   {right.title}";
@@ -163,6 +173,28 @@ namespace Hpny
             }
 
             if (lesson && !lesson.Ready()) return;
+            if (contracts)
+            {
+                if (Data.step == 0 || Data.TrailingHouse == "")
+                {
+                    Data.contractsExplained = true;
+                    Data.Enter(plan.challenges[Data.round].scene);
+                }
+                else if (!Data.Sign(plan)) return;
+                SaveAndLoad();
+                return;
+            }
+            if (subject && Data.step == 0)
+            {
+                Data.AfterInstructions(plan);
+                if (Data.scene != scene) SaveAndLoad();
+                else
+                {
+                    Show();
+                    Persist();
+                }
+                return;
+            }
             if (Data.step + 1 < screens.Length)
             {
                 Data.step++;
@@ -183,13 +215,11 @@ namespace Hpny
             }
             else if (scene == plan.board)
             {
-                bool offerContract = Data.round > 0 && Data.leftScore != Data.rightScore;
-                Data.Enter(offerContract ? plan.contract : plan.challenges[Data.round].scene);
+                Data.StartSubject(plan);
             }
-            else if (scene == plan.contract) Data.Enter(plan.challenges[Data.round].scene);
             else
             {
-                FinishChallenge(lesson ? lesson.Total(0) : 0, lesson ? lesson.Total(1) : 0);
+                FinishChallenge(lesson ? lesson.Total(0) : Data.leftBase, lesson ? lesson.Total(1) : Data.rightBase);
                 return;
             }
             SaveAndLoad();

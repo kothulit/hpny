@@ -8,6 +8,8 @@ namespace Hpny
     {
         public string scene;
         public int leftPoints, rightPoints;
+        public int leftAdjustment, rightAdjustment;
+        public string signer;
         public string contract;
         public int[] recipeOrder;
     }
@@ -27,6 +29,43 @@ namespace Hpny
         public List<RoundResult> results = new List<RoundResult>();
 
         public PotionProgress potions;
+        public bool contractsExplained;
+        public string signer = "", pendingContract = "";
+        public int leftBase, rightBase;
+
+        public string TrailingHouse => round == 0 || leftScore == rightScore
+            ? "" : leftScore < rightScore ? left : right;
+
+        public void StartSubject(TournamentPlan plan)
+        {
+            bool explain = !contractsExplained && TrailingHouse != "";
+            Enter(explain ? plan.contract : plan.challenges[round].scene);
+        }
+
+        public void AfterInstructions(TournamentPlan plan)
+        {
+            if (TrailingHouse != "") Enter(plan.contract);
+            step = 1;
+        }
+
+        public bool Sign(TournamentPlan plan)
+        {
+            if (scene != plan.contract || step != 1 || TrailingHouse == "" ||
+                !plan.FindContract(pendingContract)) return false;
+            signer = TrailingHouse;
+            contract = pendingContract;
+            pendingContract = "";
+            Enter(plan.challenges[round].scene);
+            step = 1;
+            return true;
+        }
+
+        public int Adjustment(TournamentPlan plan, string house, int points)
+        {
+            if (round == 0 || signer != house || string.IsNullOrEmpty(contract)) return 0;
+            var rule = plan.FindContract(contract);
+            return rule ? rule.Adjustment(points) : 0;
+        }
 
         public void Enter(string destination)
         {
@@ -40,13 +79,18 @@ namespace Hpny
                 plan.challenges[round].scene != source || results.Exists(r => r.scene == source))
                 return false;
 
+            int leftDelta = Adjustment(plan, left, leftPoints);
+            int rightDelta = Adjustment(plan, right, rightPoints);
             results.Add(new RoundResult
             {
                 scene = source, leftPoints = leftPoints, rightPoints = rightPoints,
-                contract = contract, recipeOrder = recipeOrder
+                leftAdjustment = leftDelta, rightAdjustment = rightDelta,
+                signer = signer, contract = contract, recipeOrder = recipeOrder
             });
-            leftScore += leftPoints;
-            rightScore += rightPoints;
+            leftScore += leftPoints + leftDelta;
+            rightScore += rightPoints + rightDelta;
+            leftBase = rightBase = 0;
+            signer = pendingContract = "";
             contract = "";
             recipeOrder = Array.Empty<int>();
             potions = null;
